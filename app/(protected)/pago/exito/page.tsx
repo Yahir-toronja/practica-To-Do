@@ -3,11 +3,22 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
+import { SystemMessages, AppConfig } from "@/sanity/lib/types";
 
-export default function PagoExitoso() {
+interface DashboardClientProps {
+    mensajes: SystemMessages | null;
+    config: AppConfig | null;
+}
+
+
+export default function PagoExitoso({ mensajes, config }: DashboardClientProps) {
     const searchParams = useSearchParams();
     const [animacionCompleta, setAnimacionCompleta] = useState(false);
     const sessionId = searchParams.get("session_id");
+
+    // DEBUG: Ver qué llega de Sanity (eliminar después)
+    console.log("Sanity mensajes:", mensajes);
+    console.log("Sanity config:", config);
 
     useEffect(() => {
         // Animar después de montar
@@ -17,6 +28,9 @@ export default function PagoExitoso() {
 
         return () => clearTimeout(timer);
     }, []);
+
+
+    const planPrecio = config?.planProPrecio || "$9.99 USD";
 
     return (
         <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-green-50 to-emerald-100 dark:from-gray-900 dark:to-gray-800 p-4">
@@ -59,7 +73,7 @@ export default function PagoExitoso() {
                     </div>
                     <div className="flex justify-between items-center text-sm mt-2">
                         <span className="text-gray-500 dark:text-gray-400">Monto</span>
-                        <span className="font-semibold text-gray-900 dark:text-white">$9.99 USD</span>
+                        <span className="font-semibold text-gray-900 dark:text-white">${planPrecio}</span>
                     </div>
                     {sessionId && (
                         <div className="flex justify-between items-center text-sm mt-2">
