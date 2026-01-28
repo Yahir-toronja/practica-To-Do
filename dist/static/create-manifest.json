@@ -1,0 +1,20 @@
+{
+  "version": 3,
+  "createdAt": "2026-01-26T20:23:15.334Z",
+  "workspaces": [
+    {
+      "name": "default",
+      "title": "Default",
+      "basePath": "/sanity",
+      "projectId": "j9ih3qtt",
+      "dataset": "production",
+      "icon": null,
+      "mediaLibrary": {
+        "enabled": false
+      },
+      "schema": "2862401a.create-schema.json",
+      "tools": "d8640c31.create-tools.json"
+    }
+  ],
+  "studioVersion": "4.22.0"
+}
